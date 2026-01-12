@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy 2nd Anniversary ❤️</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+<!-- Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  font-family:'Satoshi',sans-serif;
+  background:#0c0a09;
+  overflow:hidden;
+  color:#e5e5e5;
+}
+
+/* Aurora */
+.aurora{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, hsla(333,70%,55%,.4), transparent 50%),
+    radial-gradient(circle at 80% 20%, hsla(282,82%,54%,.3), transparent 50%),
+    radial-gradient(circle at 50% 80%, hsla(210,89%,60%,.3), transparent 50%),
+    radial-gradient(circle at 90% 70%, hsla(35,90%,60%,.3), transparent 50%);
+  animation: aurora 18s ease-in-out infinite alternate;
+  z-index:-3;
+}
+@keyframes aurora{
+  from{filter:hue-rotate(0deg);}
+  to{filter:hue-rotate(35deg);}
+}
+
+/* Three.js canvas */
+#bg3d{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+/* Progress */
+.progress-wrap{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60%;
+  max-width:400px;
+  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,.08);
+  border-radius:999px;
+  padding:4px;
+  z-index:10;
+}
+.progress-bar{
+  height:6px;
+  width:0%;
+  background:linear-gradient(90deg,#ff4d8d,#ff2d55);
+  border-radius:999px;
+}
+
+/* Glass card */
+.step{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+}
+.step.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.card{
+  width:90%;
+  max-width:900px;
+  padding:40px;
+  background:rgba(10,10,10,.55);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  text-align:center;
+}
+
+/* Headings */
+h1,h2{
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(90deg,#ffd1e8,#ffffff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* Buttons */
+.btn{
+  margin-top:30px;
+  padding:14px 36px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ff4d8d,#ff2d55);
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 0 25px rgba(255,77,141,.6);
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 0 40px rgba(255,77,141,.9);}
+.btn:active{transform:scale(.95);}
+
+/* Emojis */
+.big-emoji{
+  font-size:64px;
+  filter:drop-shadow(0 0 20px rgba(255,80,120,.8));
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* Bento */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.bento div{
+  background:rgba(255,255,255,.08);
+  padding:20px;
+  border-radius:18px;
+  text-align:left;
+}
+
+/* Polaroid */
+.polaroid{
+  width:260px;
+  background:#fff;
+  padding:12px 12px 30px;
+  margin:auto;
+  transform:rotate(-4deg);
+  transition:.4s;
+}
+.polaroid img{width:100%;}
+.polaroid span{color:#111;font-size:14px;}
+
+/* Finale */
+.final-text{
+  font-size:28px;
+  margin-top:20px;
+  opacity:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<canvas id="bg3d"></canvas>
+
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<!-- STEP 1 -->
+<section class="step active">
+  <div class="card">
+    <div class="big-emoji">❤️</div>
+    <h1 class="text-4xl mt-6">Hey Beautiful,</h1>
+    <p class="mt-4">I built a little world for you, just to bring a smile to your face on your special day.</p>
+    <button class="btn next">Let's Begin</button>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step">
+  <div class="card">
+    <div class="big-emoji">🎉</div>
+    <h1 class="text-4xl mt-6">Happy 2nd Anniversary!</h1>
+    <p class="mt-4">Another year of you making the world brighter. Your existence is a gift.</p>
+    <button class="btn next">There's more...</button>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step">
+  <div class="card">
+    <h2 class="text-3xl mb-6">A Few Things I Adore About You</h2>
+    <div class="bento">
+      <div class="col-span-2">
+        <h3>✨ Your Unmatched Kindness</h3>
+        <p>The genuine warmth you show is rare.</p>
+      </div>
+      <div>
+        <h3>😊 That Smile</h3>
+        <p>It's a work of art.</p>
+      </div>
+      <div class="col-span-2">
+        <h3>🌟 Your Radiant Spirit</h3>
+        <p>You make everything feel possible.</p>
+      </div>
+    </div>
+    <button class="btn next">Remember this?</button>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step">
+  <div class="card">
+    <h2 class="text-3xl mb-4">That One Time...</h2>
+    <div class="polaroid">
+      <img src="images/memory.jpg">
+      <span>Our favorite memory.</span>
+    </div>
+    <p class="mt-4">Every moment with you feels like a movie.</p>
+    <button class="btn next">One last thing...</button>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step">
+  <div class="card">
+    <div class="big-emoji">🎂</div>
+    <h1 class="text-4xl mt-6">My Wish For You</h1>
+    <p class="mt-4">May your dreams soar higher than ever.</p>
+    <button class="btn" id="celebrate">Celebrate!</button>
+    <div class="final-text" id="finalText">Happy Anniversary, my crush! ❤️</div>
+  </div>
+</section>
+
+<script>
+/* Step Logic */
+const steps=document.querySelectorAll('.step');
+let current=0;
+document.querySelectorAll('.next').forEach(btn=>{
+  btn.onclick=()=>go(current+1);
+});
+function go(i){
+  gsap.to(steps[current],{opacity:0,scale:.9});
+  steps[current].classList.remove('active');
+  current=i;
+  steps[current].classList.add('active');
+  gsap.fromTo(steps[current],{opacity:0,scale:.9},{opacity:1,scale:1});
+  document.getElementById('progress').style.width=((current)/(steps.length-1))*100+'%';
+}
+
+/* Three.js Hearts */
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
+camera.position.z=15;
+const renderer=new THREE.WebGLRenderer({canvas:bg3d,alpha:true});
+renderer.setSize(innerWidth,innerHeight);
+const hearts=[];
+const shape=new THREE.Shape();
+shape.moveTo(0,0);
+shape.bezierCurveTo(0,0,-1,-1,-2,0);
+shape.bezierCurveTo(-3,2,-1,4,0,3);
+shape.bezierCurveTo(1,4,3,2,2,0);
+shape.bezierCurveTo(1,-1,0,0,0,0);
+const geo=new THREE.ExtrudeGeometry(shape,{depth:.5,bevelEnabled:true});
+for(let i=0;i<22;i++){
+  const mat=new THREE.MeshStandardMaterial({color:0xff4d6d,metalness:.6,roughness:.2});
+  const h=new THREE.Mesh(geo,mat);
+  h.position.set((Math.random()-.5)*20,(Math.random()-.5)*20,(Math.random()-.5)*20);
+  scene.add(h);hearts.push(h);
+}
+scene.add(new THREE.AmbientLight(0xffffff,1));
+function animate(){
+  requestAnimationFrame(animate);
+  hearts.forEach(h=>h.rotation.y+=.003);
+  renderer.render(scene,camera);
+}
+animate();
+
+/* Celebrate */
+document.getElementById('celebrate').onclick=()=>{
+  document.getElementById('celebrate').style.display='none';
+  gsap.to('#finalText',{opacity:1,y:-10});
+  const end=Date.now()+5000;
+  (function frame(){
+    confetti({particleCount:6,spread:80,origin:{x:Math.random(),y:1}});
+    if(Date.now()<end)requestAnimationFrame(frame);
+  })();
+  gsap.to(hearts,{y:30,opacity:0,duration:4});
+};
+</script>
+</body>
+</html>
